@@ -1,0 +1,52 @@
+{
+  "name": "@wyyhfe/lr-utils",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "lifeRecord 通用纯函数：金额/日期/时间格式化与树结构工具（零依赖）",
+  "license": "MIT",
+  "author": "wyyhFe <2794177237@qq.com>",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsc -p tsconfig.json --watch",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@wyyhfe/tsconfig": "workspace:*",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  },
+  "keywords": [
+    "format",
+    "money",
+    "date",
+    "tree"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wyyhFe/lifeRecord-kit.git",
+    "directory": "packages/utils"
+  },
+  "homepage": "https://github.com/wyyhFe/lifeRecord-kit/tree/main/packages/utils",
+  "bugs": {
+    "url": "https://github.com/wyyhFe/lifeRecord-kit/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

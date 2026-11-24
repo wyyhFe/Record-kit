@@ -1,4 +1,4 @@
-// 通用格式化与树工具（零依赖，Node 与浏览器均可用）
+// 零依赖纯函数：格式化与树工具
 export {
   formatAmount,
   formatSignedAmount,
@@ -12,7 +12,7 @@ export {
   formatWeekday,
   isToday,
   fallbackText
-} from './format'
+} from './format.js'
 
 export {
   handleTree,
@@ -21,4 +21,4 @@ export {
   getNodeByUniqueId,
   appendFieldByUniqueId,
   type TreeNode
-} from './tree'
+} from './tree.js'

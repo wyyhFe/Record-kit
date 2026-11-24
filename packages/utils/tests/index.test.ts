@@ -27,7 +27,7 @@ describe('formatAmount', () => {
 })
 
 describe('formatSignedAmount', () => {
-  it('收入加 +，支出加 -', () => {
+  it('positive 加 +，否则加 -', () => {
     expect(formatSignedAmount(10, true)).toBe('+10.00')
     expect(formatSignedAmount('10', false)).toBe('-10.00')
   })

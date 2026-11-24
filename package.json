@@ -1,60 +1,34 @@
 {
-  "name": "@wyyhfe/lr-kit",
-  "version": "0.1.0",
-  "description": "lifeRecord 前端通用工具库：金额/日期格式化、树结构工具、分页加载、异步任务封装",
-  "license": "MIT",
-  "author": "wyyhFe <2794177237@qq.com>",
+  "name": "life-record-kit",
+  "version": "0.0.0",
+  "private": true,
   "type": "module",
-  "main": "./dist/index.cjs",
-  "module": "./dist/index.js",
-  "types": "./dist/index.d.ts",
-  "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs"
-    },
-    "./composables": {
-      "types": "./dist/composables/index.d.ts",
-      "import": "./dist/composables/index.js",
-      "require": "./dist/composables/index.cjs"
-    }
-  },
-  "files": [
-    "dist"
-  ],
-  "sideEffects": false,
-  "scripts": {
-    "build": "tsup",
-    "test": "vitest run",
-    "typecheck": "tsc --noEmit",
-    "prepublishOnly": "npm run typecheck && npm test && npm run build"
-  },
-  "peerDependencies": {
-    "vue": ">=3.3"
-  },
-  "peerDependenciesMeta": {
-    "vue": {
-      "optional": true
-    }
-  },
-  "devDependencies": {
-    "tsup": "^8.5.0",
-    "typescript": "^5.8.3",
-    "vitest": "^3.2.4",
-    "vue": "^3.5.13"
-  },
+  "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/wyyhFe/lr-kit.git"
+    "url": "git+https://github.com/wyyhFe/lifeRecord-kit.git"
   },
-  "keywords": [
-    "format",
-    "money",
-    "date",
-    "tree",
-    "vue",
-    "composable",
-    "paging"
-  ]
+  "packageManager": "pnpm@11.9.0",
+  "engines": {
+    "node": ">=22.22.1",
+    "pnpm": ">=11.0.0"
+  },
+  "scripts": {
+    "build": "node scripts/clean.mjs && turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run lint",
+    "test": "turbo run test",
+    "check:packages": "node scripts/check-packages.mjs",
+    "test:consumer": "node scripts/consumer-smoke.mjs",
+    "test:published": "node scripts/verify-published.mjs",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "publish-packages": "node scripts/publish-packages.mjs",
+    "clean": "node scripts/clean.mjs"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.29.7",
+    "turbo": "2.9.16",
+    "typescript": "^5.9.3"
+  }
 }

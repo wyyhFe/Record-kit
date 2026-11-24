@@ -1,0 +1,56 @@
+{
+  "name": "@wyyhfe/lr-vue",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "lifeRecord Vue 组合式函数：分页加载、异步任务、时间问候（peer vue）",
+  "license": "MIT",
+  "author": "wyyhFe <2794177237@qq.com>",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsc -p tsconfig.json --watch",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "vue": ">=3.3"
+  },
+  "devDependencies": {
+    "@wyyhfe/tsconfig": "workspace:*",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4",
+    "vue": "^3.5.13"
+  },
+  "keywords": [
+    "vue",
+    "composable",
+    "paging",
+    "async-task"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wyyhFe/lifeRecord-kit.git",
+    "directory": "packages/vue"
+  },
+  "homepage": "https://github.com/wyyhFe/lifeRecord-kit/tree/main/packages/vue",
+  "bugs": {
+    "url": "https://github.com/wyyhFe/lifeRecord-kit/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

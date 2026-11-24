@@ -1,0 +1,51 @@
+name: Publish public packages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: public-packages-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    # 双重门禁：只在 main + 仓库变量 PUBLIC_PACKAGES_PUBLISH_ENABLED=true 时执行
+    if: github.ref == 'refs/heads/main' && vars.PUBLIC_PACKAGES_PUBLISH_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.22.1
+          registry-url: https://registry.npmjs.org
+      - run: npm install --global npm@11.21.1
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm lint
+      - run: pnpm test
+      - run: pnpm check:packages
+      - run: pnpm test:consumer
+      - name: Publish verified archives
+        run: pnpm publish-packages
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NPM_CONFIG_PROVENANCE: 'true'
+      - name: Verify anonymous registry installation
+        run: pnpm test:published
+      - uses: actions/upload-artifact@v4
+        with:
+          name: released-packages
+          path: .artifacts/*.tgz
+          include-hidden-files: true
+          if-no-files-found: error
