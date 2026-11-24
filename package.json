@@ -1,0 +1,60 @@
+{
+  "name": "@wyyhfe/lr-kit",
+  "version": "0.1.0",
+  "description": "lifeRecord 前端通用工具库：金额/日期格式化、树结构工具、分页加载、异步任务封装",
+  "license": "MIT",
+  "author": "wyyhFe <2794177237@qq.com>",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./composables": {
+      "types": "./dist/composables/index.d.ts",
+      "import": "./dist/composables/index.js",
+      "require": "./dist/composables/index.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "peerDependencies": {
+    "vue": ">=3.3"
+  },
+  "peerDependenciesMeta": {
+    "vue": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "tsup": "^8.5.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4",
+    "vue": "^3.5.13"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wyyhFe/lr-kit.git"
+  },
+  "keywords": [
+    "format",
+    "money",
+    "date",
+    "tree",
+    "vue",
+    "composable",
+    "paging"
+  ]
+}
