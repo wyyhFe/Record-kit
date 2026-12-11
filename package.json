@@ -34,5 +34,27 @@
     "husky": "^9.1.7",
     "turbo": "2.9.16",
     "typescript": "^5.9.3"
+  },
+  "description": "lifeRecord 三端共享代码仓库：纯函数、Vue 组合式函数与 CodeMirror 6 Markdown 编辑器（@wyyhfe/* 子包，MIT）",
+  "keywords": [
+    "life-record",
+    "vue",
+    "typescript",
+    "markdown-editor",
+    "codemirror",
+    "monorepo"
+  ],
+  "homepage": "https://github.com/wyyhFe/lifeRecord-kit#readme",
+  "bugs": {
+    "url": "https://github.com/wyyhFe/lifeRecord-kit/issues"
+  },
+  "files": [
+    "README.md",
+    "LICENSE",
+    "docs"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   }
 }
