@@ -1,0 +1,97 @@
+{
+  "name": "@wyyhfe/lr-markdown-editor",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "lifeRecord Markdown 编辑器（CodeMirror 6 + markdown-it）：斜杠命令、选中浮动菜单、预览、主题（peer vue / codemirror / markdown-it）",
+  "license": "MIT",
+  "author": "wyyhFe <2794177237@qq.com>",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./style.css": "./dist/style.css"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build --watch",
+    "lint": "vue-tsc --noEmit -p tsconfig.json",
+    "test": "vitest run --passWithNoTests"
+  },
+  "peerDependencies": {
+    "@codemirror/autocomplete": "^6.0.0",
+    "@codemirror/commands": "^6.0.0",
+    "@codemirror/lang-markdown": "^6.0.0",
+    "@codemirror/language": "^6.0.0",
+    "@codemirror/search": "^6.0.0",
+    "@codemirror/state": "^6.0.0",
+    "@codemirror/theme-one-dark": "^6.0.0",
+    "@codemirror/view": "^6.0.0",
+    "@lezer/markdown": "^1.0.0",
+    "highlight.js": "^11.0.0",
+    "markdown-it": "^14.0.0",
+    "vue": ">=3.3",
+    "@codemirror/language-data": "^6.0.0",
+    "@codemirror/lint": "^6.0.0",
+    "@lezer/highlight": "^1.0.0",
+    "markdown-it-container": "^4.0.0"
+  },
+  "devDependencies": {
+    "@codemirror/autocomplete": "^6.20.3",
+    "@codemirror/commands": "^6.10.1",
+    "@codemirror/lang-markdown": "^6.5.2",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/search": "^6.7.2",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/theme-one-dark": "^6.1.3",
+    "@codemirror/view": "^6.43.14",
+    "@lezer/markdown": "^1.8.0",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "@wyyhfe/tsconfig": "workspace:*",
+    "highlight.js": "^11.12.0",
+    "markdown-it": "^14.3.3",
+    "typescript": "^5.9.3",
+    "vite": "^6.0.0",
+    "vite-plugin-dts": "^4.5.0",
+    "vitest": "^3.2.4",
+    "vue": "^3.5.13",
+    "vue-tsc": "^2.2.0",
+    "@codemirror/language-data": "^6.0.0",
+    "@codemirror/lint": "^6.0.0",
+    "@types/markdown-it": "^14.1.2",
+    "@lezer/highlight": "^1.2.5",
+    "markdown-it-container": "^4.0.0",
+    "@types/markdown-it-container": "^4.0.1",
+    "@types/node": "^22.10.0"
+  },
+  "keywords": [
+    "vue",
+    "markdown",
+    "editor",
+    "codemirror",
+    "life-record"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wyyhFe/lifeRecord-kit.git",
+    "directory": "packages/markdown-editor"
+  },
+  "homepage": "https://github.com/wyyhFe/lifeRecord-kit/tree/main/packages/markdown-editor",
+  "bugs": {
+    "url": "https://github.com/wyyhFe/lifeRecord-kit/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

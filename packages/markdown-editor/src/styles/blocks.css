@@ -1,0 +1,60 @@
+/*
+ * 自定义块样式：::: tip / note / warning / danger
+ * 与 markdown-it-container 渲染出的 DOM（.lr-block / .lr-block-title）配套，
+ * 随包发布（dist/style.css），宿主无需再写样式。
+ */
+.lr-block {
+  margin: 12px 0;
+  padding: 12px 14px 12px 16px;
+  background: var(--lr-block-bg, #f5f6fb);
+  border-left: 3px solid var(--lr-block-accent, #4f46e5);
+  border-radius: 10px;
+}
+
+.lr-block-title {
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--lr-block-accent, #4f46e5);
+}
+
+.lr-block > p:last-child {
+  margin-bottom: 0;
+}
+
+.lr-block--tip {
+  --lr-block-accent: #4f46e5;
+  --lr-block-bg: #eef0ff;
+}
+
+.lr-block--note {
+  --lr-block-accent: #0284c7;
+  --lr-block-bg: #e8f6fe;
+}
+
+.lr-block--warning {
+  --lr-block-accent: #d97706;
+  --lr-block-bg: #fff7e6;
+}
+
+.lr-block--danger {
+  --lr-block-accent: #dc2626;
+  --lr-block-bg: #fdecec;
+}
+
+/* 深色模式下降低背景亮度，保持文字可读 */
+html.dark .lr-block--tip {
+  --lr-block-bg: rgb(79 70 229 / 16%);
+}
+
+html.dark .lr-block--note {
+  --lr-block-bg: rgb(2 132 199 / 16%);
+}
+
+html.dark .lr-block--warning {
+  --lr-block-bg: rgb(217 119 6 / 16%);
+}
+
+html.dark .lr-block--danger {
+  --lr-block-bg: rgb(220 38 38 / 16%);
+}

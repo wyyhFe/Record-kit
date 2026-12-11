@@ -1,12 +1,13 @@
 # life-record-kit
 
-lifeRecord 三端的共享代码仓库：把 H5（Vue3 + Vant）与管理后台（vue-pure-admin）里可复用的
+lifeRecord 三端的共享代码仓库（公开仓库，MIT）：把 H5（Vue3 + Vant）与管理后台（vue-pure-admin）里可复用的
 纯函数与 Vue 组合式函数抽成独立 npm 包，官方 registry（npmjs.org）发布、语义化版本管理。
 
 | 包名 | 说明 | 依赖 |
 | --- | --- | --- |
 | [`@wyyhfe/lr-utils`](packages/utils) | 金额/日期格式化 + 列表转树（handleTree） | 零依赖 |
 | [`@wyyhfe/lr-vue`](packages/vue) | usePaging / useAsyncTask / useGreeting | peer: vue ≥ 3.3 |
+| [`@wyyhfe/lr-markdown-editor`](packages/markdown-editor) | CodeMirror 6 Markdown 编辑器 + 预览 / 斜杠命令 / 提及 / 引用 / 批注 / lint | peer: vue、@codemirror/*、markdown-it |
 | `@wyyhfe/tsconfig`（私有） | 全仓共享 tsconfig 基线，不发布 | — |
 
 ## 仓库结构
@@ -15,6 +16,7 @@ lifeRecord 三端的共享代码仓库：把 H5（Vue3 + Vant）与管理后台�
 packages/
   utils/        @wyyhfe/lr-utils —— 零依赖纯函数
   vue/          @wyyhfe/lr-vue  —— Vue 组合式函数（peerDependencies: vue）
+  markdown-editor/ @wyyhfe/lr-markdown-editor —— Vue SFC 编辑器，Vite lib 构建（peer: codemirror / markdown-it）
   tsconfig/     私有基线包（base.json），不发布
 scripts/        归档质检 / 消费者冒烟 / 发布脚本（node scripts/*.mjs）
 .changeset/     版本变更记录（changesets）

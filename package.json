@@ -1,7 +1,7 @@
 {
   "name": "life-record-kit",
   "version": "0.0.0",
-  "private": true,
+  "private": false,
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -24,10 +24,14 @@
     "changeset": "changeset",
     "version-packages": "changeset version",
     "publish-packages": "node scripts/publish-packages.mjs",
-    "clean": "node scripts/clean.mjs"
+    "clean": "node scripts/clean.mjs",
+    "prepare": "husky"
   },
   "devDependencies": {
     "@changesets/cli": "^2.29.7",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "husky": "^9.1.7",
     "turbo": "2.9.16",
     "typescript": "^5.9.3"
   }
