@@ -1,4 +1,4 @@
-# life-record-kit
+# record-kit
 
 lifeRecord 三端的共享代码仓库（公开仓库，MIT）：把 H5（Vue3 + Vant）与管理后台（vue-pure-admin）里可复用的
 纯函数与 Vue 组合式函数抽成独立 npm 包，官方 registry（npmjs.org）发布、语义化版本管理。
